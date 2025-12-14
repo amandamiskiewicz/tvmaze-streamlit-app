@@ -21,7 +21,7 @@ Projekt spełnia wymagania:
 - Programowanie funkcyjne (funkcje, dekoratory)
 - Streamlit i podział projektu na moduły
 - Analiza podstawowa i wizualizacja danych
-- Zaawansowaną analiza danych
+- Zaawansowana analiza danych
 
 ## Funkcjonalności
 
