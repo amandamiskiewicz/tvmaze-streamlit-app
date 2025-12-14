@@ -1,6 +1,17 @@
 from collections import defaultdict
+from functools import wraps
+
+# dekorator
+def require_non_empty(func):
+    @wraps(func)
+    def wrapper(data, *args, **kwargs):
+        if not data:
+            raise ValueError(f"Dane wejściowe do funkcji '{func.__name__}' są puste")
+        return func(data, *args, **kwargs)
+    return wrapper
 
 # grupowanie danych wg gatunku
+@require_non_empty
 def group_by_genre(exploded):
     grouped = defaultdict(list)
     for genre, show in exploded:
@@ -8,6 +19,7 @@ def group_by_genre(exploded):
     return grouped
 
 # średnia ocena w grupach
+@require_non_empty
 def avg_rating_in_genre(grouped):
     result = []
     for genre, shows in grouped.items():
@@ -17,6 +29,7 @@ def avg_rating_in_genre(grouped):
     return result
 
 # liczba premier wg roku
+@require_non_empty
 def count_shows_by_year(shows):
     years_count = defaultdict(int)
     for s in shows:
@@ -28,5 +41,6 @@ def count_shows_by_year(shows):
     return result
 
 # sortowanie malejąco wg wartości
+@require_non_empty
 def sort_desc(data):
     return sorted(data, key=lambda x: x[1], reverse=True)

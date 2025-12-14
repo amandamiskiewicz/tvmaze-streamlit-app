@@ -1,27 +1,44 @@
 import matplotlib.pyplot as plt
+import pandas as pd
 
-def plot_bar_top10(data, title="Top", xlabel="", ylabel="", color='skyblue', fontsize=10):
-    labels, values = zip(*[(name, round(val,1)) for name, val in data])
-    
-    fig, ax = plt.subplots(figsize=(12,6))
-    ax.bar(labels, values, color=color)
+# wykres słupkowy top 10
+def plot_bar_top10(data, title="", xlabel="", ylabel="", color="skyblue", fontsize=12):
+    names, values = zip(*data)
+    fig, ax = plt.subplots(figsize=(10, 6))
+    ax.bar(names, values, color=color)
     ax.set_title(title, fontsize=fontsize+2)
     ax.set_xlabel(xlabel, fontsize=fontsize)
     ax.set_ylabel(ylabel, fontsize=fontsize)
-    ax.set_xticklabels(labels, rotation=45, ha="right", fontsize=fontsize-1)
-    ax.tick_params(axis='y', labelsize=fontsize-1)
-    plt.tight_layout()
+    ax.tick_params(axis='x', rotation=45)
     return fig
 
-def plot_line(data, title="Liczba premier w czasie", xlabel="Rok", ylabel="Liczba seriali", color='orange', fontsize=10):
-    years, counts = zip(*data)
-    fig, ax = plt.subplots(figsize=(12,6))
-    ax.plot(years, counts, marker='o', color=color)
+# wykres liniowy
+def plot_line(data, title="", xlabel="", ylabel="", color="orange", fontsize=12):
+    x, y = zip(*data)
+    fig, ax = plt.subplots(figsize=(10, 6))
+    ax.plot(x, y, marker='o', color=color)
     ax.set_title(title, fontsize=fontsize+2)
     ax.set_xlabel(xlabel, fontsize=fontsize)
     ax.set_ylabel(ylabel, fontsize=fontsize)
-    plt.xticks(rotation=45, fontsize=fontsize-1)
-    plt.yticks(fontsize=fontsize-1)
-    ax.grid(True, linestyle='--', alpha=0.5)
-    plt.tight_layout()
+    ax.grid(True, alpha=0.3)
+    return fig
+
+# wykres punktowy 
+def plot_scatter(df, title="", xlabel="", ylabel="", color="dodgerblue", fontsize=12):
+    fig, ax = plt.subplots(figsize=(10, 6))
+    ax.scatter(df.iloc[:, 0], df.iloc[:, 1], color=color)
+    ax.set_title(title, fontsize=fontsize+2)
+    ax.set_xlabel(xlabel, fontsize=fontsize)
+    ax.set_ylabel(ylabel, fontsize=fontsize)
+    ax.grid(True, alpha=0.3)
+    return fig
+
+# wykres area (stacked area chart) dla trendów gatunkowych
+def plot_area(df, title="", xlabel="", ylabel="", fontsize=12):
+    fig, ax = plt.subplots(figsize=(12, 6))
+    df.plot.area(ax=ax)
+    ax.set_title(title, fontsize=fontsize+2)
+    ax.set_xlabel(xlabel, fontsize=fontsize)
+    ax.set_ylabel(ylabel, fontsize=fontsize)
+    ax.legend(loc='upper left', fontsize=fontsize-2)
     return fig
